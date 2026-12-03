@@ -2,6 +2,50 @@
 // author: 논문 저자 이름, venue: 학회 / 저널명 (필요하면 연도 포함)
 // 새 게시물은 README.md의 양식을 복사해 추가하세요.
 const posts = [
+    {
+  id: "2026-12-01-FP3",
+  number: "09",
+  example: false,
+  topic: ["Robotics", "3D", "Point Cloud", "Diffusion Transformer"],
+  title: "FP3",
+  subtitle: "A 3D Foundation Policy for Robotic Manipulation",
+  cover: "FP3",
+  presenter: "정선영",
+  date: "2026-12-01",
+  paper: "https://arxiv.org/abs/2503.08950",
+  author: "Rujia Yang, et al.",
+  venue: "ICRA 2026",
+  code: "https://github.com/horipse01/3d-foundation-policy",
+  pdf: "slides/2026-12-01-FP3.pdf",
+  summary: "To address the reliance of existing robot foundation models on 2D image observations, FP3 introduces a large-scale 3D foundation policy for robotic manipulation that builds on a scalable diffusion transformer pre-trained on 60k trajectories with point cloud observations, enabling efficient fine-tuning in which only 80 demonstrations suffice to learn a new task with over 90% success rates in novel environments with unseen objects, significantly surpassing existing robot foundation models.",
+  discussion: `##### Why Does the Image Variant Drop Only In-the-Wild?
+- **Observation:** In Table II, FP3-Base-Image performs comparably to FP3-Base in-domain (90 vs. 95) but drops substantially only in-the-wild (55 vs. 90).
+- **Authors' Discussion:** The authors support the effectiveness of the 3D point cloud representation based only on the in-the-wild gap.
+- **Discussion:** Doesn't the comparable in-domain performance also call for interpretation?
+  In environments and objects seen during training, 2D cues alone may be sufficient to predict the required actions.
+  → This suggests that the advantage of point clouds appears mainly in robustness to changes in environments and objects, rather than in action prediction itself.
+
+##### Is FP3-Base-Image the Missing Baseline?
+- **Question:** FP3 stands out in most experiments. Could the experimental design be favorable to FP3?
+- **Observation:** FP3-Scratch, which shares the same architecture, performs much worse (average in-the-wild success rate of 1.25% in Table I).
+- **Discussion:** It is unfortunate that FP3-Base-Image was not used as a main baseline.
+  It is the fairest image baseline, differing from FP3-Base only in the observation modality, yet it is evaluated only on Clean Table in Table II.
+  If the other tasks had also shown a large drop only in-the-wild, the claim about the effectiveness of point clouds would have been more convincing.
+- **Proposed Experiment:** Compare FP3-Base and FP3-Base-Image across all four tasks in Table I.
+
+#### QA 🙋
+
+- **(3p) Intro에서 기존 연구의 한계를 언급할 때, robotics foundation model을 만들 때 2D data뿐 아니라 3D data까지 이용하는 것이 더 좋다는 식으로 말하지 않았나? 그런데 왜 3D data만 이용하는가?**  
+  ➡️ Intro에서 지적한 한계는 2D image observation에만 의존하고 3D 입력이 없다는 점이며, 2D와 3D의 결합을 주장한 것은 아니다. 2D–3D feature fusion은 Limitations(16p)에서 future direction으로 언급된다.
+
+- **(4p) DP3도 3D policy baseline인데, FP3와의 방법론적 차별점은 무엇인가?**  
+  ➡️ DP3는 single-view의 sparse point cloud를 lightweight MLP encoder로 encoding하며 transformer 구조를 쓰지 않는다. FP3는 2개 view를 Uni3D ViT로 encoding하고, language까지 condition으로 받는 1.3B Diffusion Transformer를 대규모 pre-training한 뒤 fine-tune한다.
+
+- **(11p) Baseline들의 success rate가 왜 이렇게 낮은가? Baseline의 실패 원인이 정밀 조작 부족이라고 했는데, 그렇다면 이 baseline들은 어떤 task를 성공적으로 해낼 수 있는가?**  
+  ➡️ DP3는 원 논문에서 Adroit, Bi-DexHands, DexArt, DexDeform, DexMV, HORA, MetaWorld의 simulation task와 real-world task로 평가되었다. OpenVLA는 training data mixture에 DROID를 포함했지만, evaluation은 DROID dataset으로 하지 않았다.
+
+- **(18p)** FP3-Base-Image도 baseline으로 비교했다면 3D data 활용이라는 contribution이 더 잘 드러났을 것이라는 Discussion 내용에 동의하는 의견이 있었다.`
+  },
 
   {
   id: "2026-11-24-V-JEPA-2",
